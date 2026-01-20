@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>名字问候小实验</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 40px; }
+    label { display:block; margin-bottom: 8px; }
+    input { padding: 10px; width: min(360px, 90vw); }
+    button { padding: 10px 14px; margin-left: 6px; }
+    #msg { margin-top: 18px; font-size: 18px; }
+    .hint { color:#666; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <h1>名字问候小实验</h1>
+
+  <label for="nameInput">输入名字：</label>
+  <input id="nameInput" placeholder="例如：Tom" />
+  <button id="goBtn">生成回复</button>
+
+  <div id="msg"></div>
+  <div class="hint">规则：如果名字是 Tom（忽略大小写和空格）就触发特殊回复，否则统一默认回复。</div>
+
+  <script>
+    const specialName = "何玺瑜"; // 特殊人：改这里即可
+    const specialMsg  = "你好 何玺瑜，我是小比熊，我有点想你。";
+    const defaultTpl  = (name) => `你好 ${name}，很高兴认识你。`;
+
+    function normalize(s) {
+      return (s || "").trim().toLowerCase();
+    }
+
+    function run() {
+      const raw = document.getElementById("nameInput").value;
+      const key = normalize(raw);
+      const out = document.getElementById("msg");
+
+      if (!key) {
+        out.textContent = "请先输入一个名字。";
+        return;
+      }
+
+      if (key === specialName) {
+        out.textContent = specialMsg;
+      } else {
+        out.textContent = defaultTpl(raw.trim());
+      }
+    }
+
+    document.getElementById("goBtn").addEventListener("click", run);
+    document.getElementById("nameInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") run();
+    });
+  </script>
+</body>
+</html>
